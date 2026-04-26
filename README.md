@@ -5,13 +5,17 @@ A full-stack hotel staff scheduling portal with secure authentication, role-base
 ---
 
 ## 🚀 Live Demo
-https://grand-staff-portal.vercel.app
 
----
+🔗 [View Live App](https://grand-staff-portal.vercel.app)
 
-## 🔐 Demo Access
-Email: demo@grandstaffportal.com
-Password: demo1234
+### Demo Credentials
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | demoadmin@grandstaffportal.com | demo1234 |
+| Staff | demostaff@grandstaffportal.com | demo1234 |
+
+> ⚠️ Demo accounts are read-only — changes cannot be saved.
 
 ---
 
