@@ -38,6 +38,14 @@ export default function Login() {
         return;
       }
 
+    // If token returned directly (demo account), log in immediately
+    if (data.token) {
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+      navigate(data.user.role === "admin" ? "/admin" : "/employee");
+      return;
+    }
+      
       // Move to OTP stage
       setPendingEmail(data.email);
       setStage("otp");
