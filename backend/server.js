@@ -158,7 +158,7 @@ app.post("/login", async (req, res) => {
   }
 
   // Skip OTP for demo account
-  if (email === "demo@grandstaffportal.com") {
+if (email === "demostaff@grandstaffportal.com" || email === "demoadmin@grandstaffportal.com") {
     const token = jwt.sign(
       { email: user.email, role: user.role, name: user.name },
       JWT_SECRET,
