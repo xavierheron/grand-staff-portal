@@ -1,6 +1,6 @@
 # 🏨 Grand Staff Portal
 
-A full-stack hotel staff scheduling portal with secure authentication, role-based access control, and shift swap management. Built for real hospitality workflows — admins manage schedules and staff, employees view shifts and request swaps.
+A full stack staff scheduling portal with secure authentication, role-based access control, and shift swap management. Built for real hospitality workflows — admins manage schedules and staff, employees view shifts and request swaps.
 
 ---
 
