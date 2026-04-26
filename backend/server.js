@@ -12,7 +12,10 @@ mongoose.connect(process.env.MONGO_URI)
   .catch(err => console.log(err))
 
 const app = express()
-app.use(cors())
+app.use(cors({
+  origin: "https://grand-staff-portal.vercel.app",
+  credentials: true
+}))
 app.use(express.json())
 
 // ─── MODELS ───────────────────────────────────────────────
