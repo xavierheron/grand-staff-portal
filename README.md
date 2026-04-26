@@ -54,7 +54,26 @@ Password: demo1234
 
 ## 📸 Screenshots
 
-> _Screenshots will be added here after deployment_
+### 🔐 Login
+![Login](screenshots/login.png)
+
+### 🛠️ Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### 📅 Schedules
+![Schedules](screenshots/schedules.png)
+
+### 👥 Manage Employees
+![Manage Employees](screenshots/manage-employees.png)
+
+### 🔄 Swap Requests
+![Swap Requests](screenshots/swap-requests.png)
+
+### 👤 Employee Dashboard
+![Employee Dashboard](screenshots/employee-dashboard.png)
+
+### 👤 Employee Profile
+![Employee Profile](screenshots/employee-profile.png)
 
 ---
 
