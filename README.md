@@ -5,7 +5,7 @@ A full-stack hotel staff scheduling portal with secure authentication, role-base
 ---
 
 ## 🚀 Live Demo
-> _Coming soon — deployment in progress_
+https://grand-staff-portal.vercel.app
 
 ---
 
