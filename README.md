@@ -1,6 +1,6 @@
 # 🏨 Grand Staff Portal
 
-A full stack hotel staff scheduling portal with secure authentication, role-based access control, and shift swap management. Built for real hospitality workflows — admins manage schedules and staff, employees view shifts and request swaps.
+A full-stack hotel staff scheduling portal with secure authentication, role-based access control, and shift swap management. Built for real hospitality workflows — admins manage schedules and staff, employees view shifts and request swaps.
 
 ---
 
@@ -61,7 +61,7 @@ A full stack hotel staff scheduling portal with secure authentication, role-base
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/YOUR-USERNAME/grand-staff-portal.git
+git clone https://github.com/xavierheron/grand-staff-portal.git
 cd grand-staff-portal
 ```
 
@@ -71,7 +71,7 @@ cd backend
 npm install
 ```
 
-Create a `.env` file in the `/hotel-backend` directory:
+Create a `.env` file in the `/backend` directory:
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
@@ -87,7 +87,7 @@ npm run dev
 
 ### 3. Set up the frontend
 ```bash
-cd ../hotel-scheduler
+cd ../frontend
 npm install
 npm run dev
 ```
