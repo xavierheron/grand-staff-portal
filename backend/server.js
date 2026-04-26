@@ -89,6 +89,14 @@ const adminOnly = (req, res, next) => {
   next()
 }
 
+const blockDemo = (req, res, next) => {
+  const demoEmails = ["demoadmin@grandstaffportal.com", "demostaff@grandstaffportal.com"]
+  if (demoEmails.includes(req.user?.email) && ["POST", "PUT", "DELETE"].includes(req.method)) {
+    return res.status(403).json({ success: false, message: "Demo accounts cannot make changes." })
+  }
+  next()
+}
+
 const nodemailer = require("nodemailer")
 
 const transporter = nodemailer.createTransport({
@@ -158,7 +166,7 @@ app.post("/login", async (req, res) => {
   }
 
   // Skip OTP for demo account
-if (email === "demostaff@grandstaffportal.com" || email === "demoadmin@grandstaffportal.com") {
+  if (email === "demostaff@grandstaffportal.com" || email === "demoadmin@grandstaffportal.com") {
     const token = jwt.sign(
       { email: user.email, role: user.role, name: user.name },
       JWT_SECRET,
@@ -224,13 +232,13 @@ app.post("/verify-otp", async (req, res) => {
 })
 
 // GET ALL USERS (admin only)
-app.get("/users", verifyToken, adminOnly, async (req, res) => {
+app.get("/users", verifyToken, blockDemo, adminOnly, async (req, res) => {
   const users = await User.find({}, { password: 0 })
   res.json(users)
 })
 
 // CREATE EMPLOYEE (admin only)
-app.post("/users", verifyToken, adminOnly, async (req, res) => {
+app.post("/users", verifyToken, blockDemo, adminOnly, async (req, res) => {
   const { email, password, name } = req.body
 
   const exists = await User.findOne({ email })
@@ -246,13 +254,13 @@ app.post("/users", verifyToken, adminOnly, async (req, res) => {
 })
 
 // DELETE USER (admin only)
-app.delete("/users/:id", verifyToken, adminOnly, async (req, res) => {
+app.delete("/users/:id", verifyToken, blockDemo, adminOnly, async (req, res) => {
   await User.findByIdAndDelete(req.params.id)
   res.json({ success: true })
 })
 
 // ADD SCHEDULE (admin only)
-app.post("/add-schedule", verifyToken, adminOnly, async (req, res) => {
+app.post("/add-schedule", verifyToken, blockDemo, adminOnly, async (req, res) => {
   const { employee, date, time } = req.body
   const newSchedule = new Schedule({ employee, date, time })
   await newSchedule.save()
@@ -260,26 +268,26 @@ app.post("/add-schedule", verifyToken, adminOnly, async (req, res) => {
 })
 
 // GET SCHEDULES (any authenticated user)
-app.get("/schedules", verifyToken, async (req, res) => {
+app.get("/schedules", verifyToken, blockDemo, async (req, res) => {
   const schedules = await Schedule.find()
   res.json(schedules)
 })
 
 // DELETE SCHEDULE (admin only)
-app.delete("/schedules/:id", verifyToken, adminOnly, async (req, res) => {
+app.delete("/schedules/:id", verifyToken, blockDemo, adminOnly, async (req, res) => {
   await Schedule.findByIdAndDelete(req.params.id)
   res.json({ success: true })
 })
 
 // EDIT SCHEDULE (admin only)
-app.put("/schedules/:id", verifyToken, adminOnly, async (req, res) => {
+app.put("/schedules/:id", verifyToken, blockDemo, adminOnly, async (req, res) => {
   const { employee, date, time } = req.body
   await Schedule.findByIdAndUpdate(req.params.id, { employee, date, time })
   res.json({ success: true })
 })
 
 // CHANGE PASSWORD (authenticated user)
-app.put("/users/change-password", verifyToken, async (req, res) => {
+app.put("/users/change-password", verifyToken, blockDemo, async (req, res) => {
   const { currentPassword, newPassword } = req.body
 
   const user = await User.findOne({ email: req.user.email })
@@ -295,7 +303,7 @@ app.put("/users/change-password", verifyToken, async (req, res) => {
 })
 
 // CREATE SWAP REQUEST (employee)
-app.post("/swap-requests", verifyToken, async (req, res) => {
+app.post("/swap-requests", verifyToken, blockDemo, async (req, res) => {
   const { targetEmail, requesterScheduleId, targetScheduleId } = req.body
 
   const requesterSchedule = await Schedule.findById(requesterScheduleId)
@@ -334,7 +342,7 @@ app.post("/swap-requests", verifyToken, async (req, res) => {
 })
 
 // GET SWAP REQUESTS (admin sees all, employee sees their own)
-app.get("/swap-requests", verifyToken, async (req, res) => {
+app.get("/swap-requests", verifyToken, blockDemo, async (req, res) => {
   const query = req.user.role === "admin"
     ? {}
     : { $or: [{ requesterEmail: req.user.email }, { targetEmail: req.user.email }] }
@@ -344,7 +352,7 @@ app.get("/swap-requests", verifyToken, async (req, res) => {
 })
 
 // APPROVE OR REJECT SWAP (admin only)
-app.put("/swap-requests/:id", verifyToken, adminOnly, async (req, res) => {
+app.put("/swap-requests/:id", verifyToken, blockDemo, adminOnly, async (req, res) => {
   const { status } = req.body
   const swap = await SwapRequest.findById(req.params.id)
 
@@ -365,7 +373,7 @@ app.put("/swap-requests/:id", verifyToken, adminOnly, async (req, res) => {
 })
 
 // GET EMPLOYEE LIST (any authenticated user)
-app.get("/employees", verifyToken, async (req, res) => {
+app.get("/employees", verifyToken, blockDemo, async (req, res) => {
   const employees = await User.find({ role: "employee" }, { name: 1, email: 1, _id: 0 })
   res.json(employees)
 })
