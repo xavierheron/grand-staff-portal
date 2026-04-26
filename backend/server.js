@@ -157,6 +157,16 @@ app.post("/login", async (req, res) => {
     return res.status(401).json({ success: false, message: "Invalid credentials" })
   }
 
+  // Skip OTP for demo account
+  if (email === "demo@grandstaffportal.com") {
+    const token = jwt.sign(
+      { email: user.email, role: user.role, name: user.name },
+      JWT_SECRET,
+      { expiresIn: "8h" }
+    )
+    return res.json({ success: true, token, user: { email: user.email, role: user.role, name: user.name } })
+  }
+
   // Generate 6-digit OTP
   const code = Math.floor(100000 + Math.random() * 900000).toString()
   const expiresAt = new Date(Date.now() + 10 * 60 * 1000) // 10 minutes
