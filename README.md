@@ -9,6 +9,12 @@ https://grand-staff-portal.vercel.app
 
 ---
 
+## 🔐 Demo Access
+Email: demo@grandstaffportal.com
+Password: demo1234
+
+---
+
 ## ✨ Features
 
 ### 🔐 Authentication & Security
