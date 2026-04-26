@@ -14,12 +14,18 @@ export const apiFetch = async (endpoint, options = {}) => {
     },
   });
 
-  if (res.status === 401 || res.status === 403) {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    window.location.href = "/";
-    return res;
-  }
+  if (res.status === 401) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      window.location.href = "/";
+      return res;
+    }
+
+  if (res.status === 403) {
+      const data = await res.json();
+      alert(data.message || "You don't have permission to do this.");
+      return res;
+    }
 
   return res;
 };
