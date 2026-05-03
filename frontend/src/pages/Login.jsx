@@ -98,7 +98,7 @@ export default function Login() {
             </svg>
           </div>
           <h1 className="text-2xl font-bold text-white">Grand Staff Portal</h1>
-          <p className="text-gray-400 text-sm mt-1">Hotel Management System</p>
+          <p className="text-gray-400 text-sm mt-1">Staff Management System</p>
         </div>
 
         <div className="bg-gray-900 border border-gray-800 rounded-2xl p-8 shadow-2xl">
@@ -241,7 +241,7 @@ export default function Login() {
         </div>
 
         <p className="text-center text-gray-600 text-xs mt-6">
-          © {new Date().getFullYear()} Grand Hotel. All rights reserved.
+          © {new Date().getFullYear()} Grand Staff Portal. All rights reserved.
         </p>
       </div>
     </div>
